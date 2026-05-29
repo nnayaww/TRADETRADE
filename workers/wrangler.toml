@@ -1,0 +1,18 @@
+name = "tradepay-worker"
+main = "src/index.ts"
+compatibility_date = "2025-05-29"
+
+[vars]
+API_URL = "http://localhost:8080"
+
+[[queues.producers]]
+binding = "EVENT_QUEUE"
+queue = "tradepay-events"
+
+[[queues.consumers]]
+queue = "tradepay-events"
+max_batch_size = 10
+max_batch_timeout = 5
+
+[dev]
+port = 8787

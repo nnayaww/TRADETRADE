@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Use Java 17 for Spring Boot / Lombok compatibility
+export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-1.17.0-openjdk-amd64}"
+exec "$(dirname "$0")/mvnw" "$@"
