@@ -20,7 +20,7 @@ tradepay/
 
 ```bash
 cd infra
-docker compose up -d
+./up.sh
 ```
 
 2. Start backend:

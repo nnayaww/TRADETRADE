@@ -298,7 +298,7 @@ Event received: LIKE
 ### Backend (.env)
 
 ```env
-DATABASE_URL=jdbc:postgresql://localhost:5432/tradepay
+DATABASE_URL=jdbc:postgresql://localhost:5433/tradepay
 JWT_SECRET=your_secret
 ```
 

@@ -42,18 +42,21 @@ tradepay/
 
 ```bash
 cd infra
-docker compose up -d
+./up.sh
 ```
+
+`up.sh` starts Podman/Docker Compose and, on Linux with Podman, enables the user socket if needed. You can also run `docker compose up -d` from `infra/` once the container engine is running.
 
 Verify:
 
 ```bash
-docker compose ps
+docker compose ps   # or: podman compose ps
+pg_isready -h localhost -p 5433
 ```
 
 Database defaults match `backend/src/main/resources/application.yml`:
 
-- Host: `localhost:5432`
+- Host: `localhost:5433` (host port; avoids conflict with a system PostgreSQL on 5432)
 - Database: `tradepay`
 - User / password: `postgres` / `postgres`
 
@@ -162,7 +165,7 @@ Run all services in separate terminals:
 
 ```bash
 # Terminal 1 — infra
-cd infra && docker compose up
+cd infra && ./up.sh
 
 # Terminal 2 — backend
 cd backend && ./mvnw spring-boot:run
@@ -240,5 +243,16 @@ When all checks pass, you are ready to implement features (login, streams, chat,
 
 ### Database connection failed
 
-- Start infra: `cd infra && docker compose up -d`
-- Verify credentials in `application.yml`
+- Start infra: `cd infra && ./up.sh`
+- Verify credentials in `application.yml` (PostgreSQL on host port **5433**)
+- If using Podman on Linux: `systemctl --user start podman.socket` (or run `./up.sh`, which tries this for you)
+- If port 5433 is in use: `podman ps` / `docker compose ps` and stop the conflicting container
+
+### Maven “No goals have been specified”
+
+- Always pass a goal, e.g. `./mvnw spring-boot:run` or `./mvnw compile`, not bare `./mvnw`
+- In IntelliJ, use run configuration **Backend (spring-boot:run)** or set Maven **Command line** to `spring-boot:run`
+
+### Podman image pull errors
+
+- Use fully qualified images (already set in `docker-compose.yml`), e.g. `docker.io/library/postgres:16-alpine`

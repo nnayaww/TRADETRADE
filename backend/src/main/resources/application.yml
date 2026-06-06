@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/tradepay
-    username: postgres
-    password: postgres
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/tradepay}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -17,11 +17,11 @@ spring:
       write-dates-as-timestamps: false
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 tradepay:
   jwt:
-    secret: tradepay-super-secret-key-change-in-production-min-256-bits
+    secret: ${JWT_SECRET:tradepay-super-secret-key-change-in-production-min-256-bits}
     expiration-ms: 86400000   # 24 hours
 
 logging:
